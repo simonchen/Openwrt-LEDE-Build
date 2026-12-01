@@ -87,7 +87,9 @@ jobs:
         chmod +x $DIY_P2_SH
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P2_SH
-
+        echo -e "Change Kernel version from 5.4 to 5.10"
+        sed -i 's/^KERNEL_PATCHVER:=5\.4$/KERNEL_PATCHVER:=5.10/; s/^KERNEL_TESTING_PATCHVER:=5\.4$/KERNEL_TESTING_PATCHVER:=5.15/' openwrt/target/linux/ramips/Makefile
+        
     - name: SSH connection to Actions
       uses: P3TERX/ssh2actions@v1.0.0
       if: (github.event.inputs.ssh == 'true' && github.event.inputs.ssh  != 'false') || contains(github.event.action, 'ssh')
